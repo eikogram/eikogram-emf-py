@@ -1,0 +1,24 @@
+[package]
+name = "eikogram-emf"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["Ribose Inc. <open.source@ribose.com>"]
+license = "BSD-2-Clause"
+description = "Python bindings for eikogram-emf: EMF (Enhanced Metafile) lossless record parsing and byte-faithful serialization"
+repository = "https://github.com/eikogram/eikogram-emf-py"
+publish = false
+
+[lib]
+name = "eikogram_emf"
+crate-type = ["cdylib"]
+
+[dependencies]
+# PyO3 0.30 with the stable ABI (abi3-py310): one wheel per platform serves
+# every CPython from 3.10.
+# py-clone enables `Py<T>: Clone` (refcounted handle cloning while the GIL is
+# held): nested Python value objects are held as `Py<...>` handles and cloned
+# by getters.
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py310", "py-clone"] }
+# The EMF engine is the published eikogram-emf crate (from eikogram/eikogram-emf-ruby).
+eikogram-emf = "0.1.0"
